@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #174B3B;
+  --color-forest-600: #23634E;
+  --color-forest-50: #E8F0EC;
+  --color-gold: #D5A64A;
+  --color-gold-600: #B98A30;
+  --color-gold-50: #FBF4E4;
+  --color-cream: #F7F7F1;
+  --color-ink: #17251F;
+  --color-muted: #5B6B63;
+  --color-line: #E3E5DC;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgb(23 37 31 / 0.04), 0 8px 24px -12px rgb(23 37 31 / 0.18);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-forest text-white hover:bg-forest-600; }
+@utility btn-gold { @apply btn bg-gold text-ink hover:bg-gold-600 hover:text-white; }
+@utility btn-outline { @apply btn border border-forest/25 bg-white text-forest hover:border-forest hover:bg-forest-50; }
+@utility btn-ghost { @apply btn text-forest hover:bg-forest-50; }
+@utility btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
+@utility card { @apply rounded-2xl border border-line bg-white shadow-card; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+@utility input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15; }
+@utility input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/15; }
+@utility field-error { @apply mt-1 text-xs text-red-700; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink transition hover:border-forest; }
+@utility chip-active { @apply border-forest bg-forest text-white hover:border-forest; }
+@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-600; }
+
+.fade-in { animation: fade-in 0.35s ease-out both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } html { scroll-behavior: auto; } }

@@ -1,0 +1,20 @@
+# secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/staticfiles/
+backend/media/
+
+# node
+node_modules/
+frontend/dist/
+
+# misc
+.DS_Store
+.idea/
+.vscode/
